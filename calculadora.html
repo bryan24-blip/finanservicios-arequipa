@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='description' content='Calculadora de cuotas de prestamo - FinanServicios Arequipa.'>
+  <meta name='author' content='FinanServicios Arequipa'>
+  <title>Calculadora | FinanServicios Arequipa</title>
+  <link rel='stylesheet' href='css/estilos.css'>
+</head>
+<body>
+  <!-- Encabezado principal -->
+  <header class='header'>
+    <div class='container topbar'>
+      <div class='logo-wrap'>
+        <img src='icons/icono.jpg' alt='Logo FinanServicios Arequipa'>
+        <div class='brand'>
+          <h1>FinanServicios Arequipa</h1>
+          <p>Portal academico de servicios financieros</p>
+        </div>
+      </div>
+      <p>Atencion de lunes a sabado | Sede principal: Arequipa</p>
+    </div>
+    <!-- Menu de navegacion responsivo (Avance 03 - JS) -->
+    <nav class='nav'>
+      <div class='container'>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+        <ul id="main-nav-list">
+          <li><a href='index.html'>Inicio</a></li>
+          <li><a href='bancos.html'>Bancos</a></li>
+          <li><a href='cuentas.html'>Cuentas</a></li>
+          <li><a href='prestamos.html'>Prestamos</a></li>
+          <li><a href='casa-cambio.html'>Casa de Cambio</a></li>
+          <li><a href='casa-empenos.html'>Casa de Empenos</a></li>
+          <li><a href='clientes.html'>Clientes</a></li>
+          <li><a href='reclamos.html'>Reclamos</a></li>
+          <li><a href='contacto.html'>Contacto</a></li>
+          <li><a href='blog.html'>Blog</a></li>
+          <li><a href='calculadora.html'>Calculadora</a></li>
+          <li><a href='navegador.html'>Mi Navegador</a></li>
+          <li><a href='servicios-js.html'>Servicios JS</a></li>
+          <li><a href='nosotros.html'>Nosotros</a></li>
+          <li><a href='gestion-clientes.html'>Gest. Clientes</a></li>
+          <li><a href='gestion-servicios.html'>Gest. Servicios</a></li>
+          <li><a href='gestion-prestamos.html'>Gest. Prestamos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <div class='marquee-box'>
+    <marquee behavior='scroll' direction='left'>FinanServicios Arequipa | Calculadora de cuotas | Simula tu prestamo de forma sencilla</marquee>
+  </div>
+
+  <main class='container fade-in'>
+    <section class='panel'>
+      <h2>Calculadora de Cuota de Prestamo</h2>
+      <p class='muted'>Ingresa los datos y obtendras la cuota mensual estimada. Usa operadores aritmeticos y funciones JavaScript.</p>
+    </section>
+
+    <!-- l. Variables, arreglos, operadores aplicados en formulario en pagina -->
+    <section class='calc-box mt-1'>
+      <h3>Simulador de Cuota</h3>
+      <div class='form-grid'>
+        <div>
+          <label for='cal-monto'>Monto del prestamo (S/)</label>
+          <input id='cal-monto' type='number' min='100' step='100' value='10000' placeholder='Ej: 10000'>
+        </div>
+        <div>
+          <label for='cal-tasa'>Tasa de interes mensual (%)</label>
+          <input id='cal-tasa' type='number' min='0' step='0.01' value='1.5' placeholder='Ej: 1.5'>
+        </div>
+        <div>
+          <label for='cal-plazo'>Plazo (meses)</label>
+          <input id='cal-plazo' type='number' min='1' max='360' value='24' placeholder='Ej: 24'>
+        </div>
+        <div>
+          <label for='cal-tipo'>Tipo de prestamo</label>
+          <select id='cal-tipo'>
+            <option value='prestamo'>Prestamo Personal</option>
+            <option value='ahorro'>Cuenta de Ahorro</option>
+            <option value='cambio'>Casa de Cambio</option>
+            <option value='empeno'>Casa de Empeno</option>
+          </select>
+        </div>
+        <div class='full'>
+          <button type='button' onclick='calcularEnPagina()'>Calcular Cuota</button>
+        </div>
+      </div>
+
+      <!-- Resultados DOM -->
+      <div class='result-box' id='resultado-calc'>
+        <h4 style='color:var(--color-primario);margin-bottom:0.6rem'>Resultado del Calculo</h4>
+        <div class='result-row'><span>Tipo de prestamo:</span><strong id='res-tipo'>-</strong></div>
+        <div class='result-row'><span>Clasificacion:</span><strong id='res-clasif'>-</strong></div>
+        <div class='result-row'><span>Descripcion:</span><span id='res-desc' style='font-size:0.9rem;color:#48606f'>-</span></div>
+        <div class='result-row'><span>Monto solicitado:</span><strong id='res-monto'>-</strong></div>
+        <div class='result-row'><span>Tasa mensual:</span><strong id='res-tasa'>-</strong></div>
+        <div class='result-row'><span>Plazo:</span><strong id='res-plazo'>-</strong></div>
+        <div class='result-row'><span>Cuota mensual estimada:</span><strong id='res-cuota' style='color:var(--color-secundario);font-size:1.1rem'>-</strong></div>
+        <div class='result-row'><span>Total a pagar:</span><strong id='res-total'>-</strong></div>
+        <div class='result-row'><span>Total intereses:</span><strong id='res-intereses'>-</strong></div>
+      </div>
+    </section>
+
+    <!-- m. Tabla de resultados FOR sobre arreglo 2D -->
+    <section class='panel mt-1'>
+      <h3>Tabla de productos disponibles (arreglo bidimensional)</h3>
+      <p class='muted'>Generada con JavaScript usando FOR sobre arreglo 2D.</p>
+      <div class='table-wrap mt-1' id='tabla-productos'></div>
+    </section>
+
+    <!-- m. WHILE: contador -->
+    <section class='panel mt-1'>
+      <h3>Demo: Contador Regresivo con WHILE</h3>
+      <div class='form-grid'>
+        <div>
+          <label for='num-inicio'>Numero inicial</label>
+          <input id='num-inicio' type='number' value='10' min='1' max='50'>
+        </div>
+        <div style='display:flex;align-items:flex-end'>
+          <button type='button' onclick='demoWhile()'>Ejecutar WHILE</button>
+        </div>
+        <div class='full'>
+          <div id='resultado-while' style='background:#f4f8fb;border-radius:10px;padding:0.8rem;font-family:monospace;display:none'></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- m. Prompt con calculadora emergente -->
+    <section class='panel mt-1'>
+      <h3>Calculadora con prompt / confirm / alert</h3>
+      <p class='muted'>Usa las funciones de entrada y salida del navegador (prompt, confirm, alert) de JavaScript.</p>
+      <div class='cta-row'>
+        <button type='button' class='btn-cta' onclick='abrirCalculadora()'>Abrir Calculadora (prompt)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Pie de pagina -->
+  <footer class='footer'>
+    <div class='container'>
+      <div class='social-links'>
+        <a href='#' aria-label='Facebook'>Facebook</a>
+        <a href='#' aria-label='Instagram'>Instagram</a>
+        <a href='#' aria-label='WhatsApp'>WhatsApp</a>
+        <a href='#' aria-label='LinkedIn'>LinkedIn</a>
+      </div>
+      <p>&copy; <span class="anio-footer">2026</span> FinanServicios Arequipa - Proyecto academico para Taller de Programacion Web.</p>
+    </div>
+  </footer>
+
+  <div class="fab-container">
+    <button class="fab fab-calc" onclick="abrirCalculadora()" title="Calculadora prompt">&#x1F4B0;</button>
+    <button class="fab fab-chat" onclick="abrirModal('modal-contacto')" title="Contacto rapido">&#x1F4AC;</button>
+    <button class="fab fab-top" id="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ir arriba">&#x2191;</button>
+  </div>
+
+  <div id="modal-contacto" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-contacto-titulo">
+    <div class="modal-box">
+      <button class="btn-cerrar-modal" onclick="cerrarModal('modal-contacto')" aria-label="Cerrar">&#x2715;</button>
+      <h3 id="modal-contacto-titulo">Contacto Rapido</h3>
+      <p>Dejanos tu consulta y te responderemos a la brevedad.</p>
+      <form class="form-grid" style="margin-top:0.8rem" onsubmit="event.preventDefault(); alert('Mensaje enviado correctamente.'); cerrarModal('modal-contacto');">
+        <div><label for="mc-nombre">Nombre</label><input id="mc-nombre" type="text" required></div>
+        <div><label for="mc-email">Correo</label><input id="mc-email" type="email" required></div>
+        <div class="full"><label for="mc-msg">Mensaje</label><textarea id="mc-msg" style="min-height:80px;" required></textarea></div>
+        <div class="full"><button type="submit">Enviar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+  <script>
+    // Tabla 2D con FOR
+    (function generarTabla2D() {
+      const tabla = document.getElementById('tabla-productos');
+      if (!tabla) return;
+      let html = '<table class="tabla-2d"><thead><tr><th>#</th><th>Producto</th><th>Tasa referencial</th><th>Plazo maximo</th></tr></thead><tbody>';
+      for (let i = 0; i < servicios2D.length; i++) {
+        html += '<tr><td>' + (i+1) + '</td><td>' + servicios2D[i][0] + '</td><td>' + servicios2D[i][1] + '</td><td>' + servicios2D[i][2] + '</td></tr>';
+      }
+      html += '</tbody></table>';
+      tabla.innerHTML = html;
+    })();
+
+    function calcularEnPagina() {
+      var monto = parseFloat(document.getElementById('cal-monto').value);
+      var tasa  = parseFloat(document.getElementById('cal-tasa').value);
+      var plazo = parseInt(document.getElementById('cal-plazo').value);
+      var tipo  = document.getElementById('cal-tipo').value;
+
+      // IF-ELSE validaciones
+      if (isNaN(monto) || monto <= 0) { alert('Ingrese un monto valido.'); return; }
+      if (isNaN(tasa) || tasa < 0)    { alert('Ingrese una tasa valida.'); return; }
+      if (isNaN(plazo) || plazo <= 0) { alert('Ingrese un plazo valido.'); return; }
+
+      var cuota     = calcularCuota(monto, tasa, plazo);
+      var total     = Math.round(cuota * plazo * 100) / 100;
+      var intereses = Math.round((total - monto) * 100) / 100;
+      var clasif    = clasificarPrestamo(monto);
+      var desc      = descripcionServicio(tipo);
+
+      // Inyectar resultados al DOM
+      document.getElementById('res-tipo').textContent      = tipo.charAt(0).toUpperCase() + tipo.slice(1);
+      document.getElementById('res-clasif').textContent    = clasif;
+      document.getElementById('res-desc').textContent      = desc;
+      document.getElementById('res-monto').textContent     = 'S/ ' + monto.toFixed(2);
+      document.getElementById('res-tasa').textContent      = tasa + '%';
+      document.getElementById('res-plazo').textContent     = plazo + ' meses';
+      document.getElementById('res-cuota').textContent     = 'S/ ' + cuota;
+      document.getElementById('res-total').textContent     = 'S/ ' + total;
+      document.getElementById('res-intereses').textContent = 'S/ ' + intereses;
+      document.getElementById('resultado-calc').classList.add('visible');
+    }
+
+    function demoWhile() {
+      var inicio = parseInt(document.getElementById('num-inicio').value);
+      if (isNaN(inicio) || inicio < 1) { alert('Ingrese un numero valido.'); return; }
+      var resultado = contadorRegresivo(inicio);
+      var div = document.getElementById('resultado-while');
+      div.style.display = 'block';
+      div.innerHTML = '<strong>Resultado WHILE desde ' + inicio + ' hasta 0:</strong><br>' + resultado;
+    }
+
+    window.addEventListener('scroll', function() {
+      var fab = document.getElementById('fab-top');
+      if (fab) fab.classList.toggle('visible', window.scrollY > 300);
+    });
+  </script>
+</body>
+</html>

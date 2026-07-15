@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='description' content='Servicios con JavaScript - FinanServicios Arequipa.'>
+  <meta name='author' content='FinanServicios Arequipa'>
+  <title>Servicios JS | FinanServicios Arequipa</title>
+  <link rel='stylesheet' href='css/estilos.css'>
+</head>
+<body>
+  <header class='header'>
+    <div class='container topbar'>
+      <div class='logo-wrap'>
+        <img src='icons/icono.jpg' alt='Logo FinanServicios Arequipa'>
+        <div class='brand'><h1>FinanServicios Arequipa</h1><p>Portal academico de servicios financieros</p></div>
+      </div>
+      <p>Atencion de lunes a sabado | Sede principal: Arequipa</p>
+    </div>
+    <nav class='nav'>
+      <div class='container'>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+        <ul id="main-nav-list">
+          <li><a href='index.html'>Inicio</a></li>
+          <li><a href='bancos.html'>Bancos</a></li>
+          <li><a href='cuentas.html'>Cuentas</a></li>
+          <li><a href='prestamos.html'>Prestamos</a></li>
+          <li><a href='casa-cambio.html'>Casa de Cambio</a></li>
+          <li><a href='casa-empenos.html'>Casa de Empenos</a></li>
+          <li><a href='clientes.html'>Clientes</a></li>
+          <li><a href='reclamos.html'>Reclamos</a></li>
+          <li><a href='contacto.html'>Contacto</a></li>
+          <li><a href='blog.html'>Blog</a></li>
+          <li><a href='calculadora.html'>Calculadora</a></li>
+          <li><a href='navegador.html'>Mi Navegador</a></li>
+          <li><a href='servicios-js.html'>Servicios JS</a></li>
+          <li><a href='nosotros.html'>Nosotros</a></li>
+          <li><a href='gestion-clientes.html'>Gest. Clientes</a></li>
+          <li><a href='gestion-servicios.html'>Gest. Servicios</a></li>
+          <li><a href='gestion-prestamos.html'>Gest. Prestamos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <div class='marquee-box'>
+    <marquee behavior='scroll' direction='left'>FinanServicios Arequipa | Servicios interactivos | JavaScript: arreglos, estructuras de control, funciones y ventanas flotantes</marquee>
+  </div>
+
+  <main class='container fade-in'>
+    <section class='panel'>
+      <h2>Servicios Financieros con JavaScript</h2>
+      <p class='muted'>Demostracion de tipos de datos, arreglos 1D, SWITCH-CASE, FOR, FOREACH y ventanas flotantes (modales).</p>
+    </section>
+
+    <!-- l. Arreglo 1D con FOR-EACH -->
+    <section class='panel mt-1'>
+      <h3>Catalogo de Servicios (Arreglo 1D + FOREACH)</h3>
+      <div class='card-flex' id='catalogo-servicios'></div>
+    </section>
+
+    <!-- m. SWITCH-CASE: descripcion de servicio -->
+    <section class='panel mt-1'>
+      <h3>Consulta de Servicio (SWITCH-CASE)</h3>
+      <div class='form-grid'>
+        <div>
+          <label for='sel-serv'>Selecciona un tipo de servicio</label>
+          <select id='sel-serv'>
+            <option value='ahorro'>Cuenta de Ahorro</option>
+            <option value='prestamo'>Prestamo</option>
+            <option value='cambio'>Casa de Cambio</option>
+            <option value='empeno'>Casa de Empeno</option>
+            <option value='otro'>Otro</option>
+          </select>
+        </div>
+        <div style='display:flex;align-items:flex-end'>
+          <button type='button' onclick='consultarServicio()'>Consultar</button>
+        </div>
+        <div class='full'>
+          <div id='desc-servicio' style='display:none;background:#f4f8fb;border-radius:10px;padding:0.8rem;'></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- o. Ventanas flotantes / modales informativos -->
+    <section class='panel mt-1'>
+      <h3>Ventanas Flotantes Informativas (Modales JS)</h3>
+      <div class='card-flex'>
+        <div class='card' style='text-align:center'>
+          <h4>Bancos Asociados</h4>
+          <button type='button' class='btn-cta' onclick="abrirModal('modal-bancos')" style='margin-top:0.6rem'>Ver informacion</button>
+        </div>
+        <div class='card' style='text-align:center'>
+          <h4>Tipos de Cambio</h4>
+          <button type='button' class='btn-cta' onclick="abrirModal('modal-cambio')" style='margin-top:0.6rem'>Ver informacion</button>
+        </div>
+        <div class='card' style='text-align:center'>
+          <h4>Requisitos de Empeno</h4>
+          <button type='button' class='btn-cta' onclick="abrirModal('modal-empeno')" style='margin-top:0.6rem'>Ver informacion</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modales informativos -->
+  <div id='modal-bancos' class='modal'>
+    <div class='modal-box'>
+      <button class='btn-cerrar-modal' onclick="cerrarModal('modal-bancos')">&#x2715;</button>
+      <h3>Bancos Asociados</h3>
+      <table><thead><tr><th>Banco</th><th>Tipo</th><th>Canales</th></tr></thead>
+      <tbody>
+        <tr><td>BCP</td><td>Comercial</td><td>Web, App, Agencias</td></tr>
+        <tr><td>Interbank</td><td>Comercial</td><td>Web, App, Agencias</td></tr>
+        <tr><td>Scotiabank</td><td>Internacional</td><td>Web, App, Agencias</td></tr>
+        <tr><td>BBVA</td><td>Internacional</td><td>Web, App, Agencias</td></tr>
+      </tbody></table>
+    </div>
+  </div>
+
+  <div id='modal-cambio' class='modal'>
+    <div class='modal-box'>
+      <button class='btn-cerrar-modal' onclick="cerrarModal('modal-cambio')">&#x2715;</button>
+      <h3>Tipos de Cambio Referencial</h3>
+      <table><thead><tr><th>Divisa</th><th>Compra (S/)</th><th>Venta (S/)</th></tr></thead>
+      <tbody>
+        <tr><td>USD (Dolar)</td><td>3.70</td><td>3.75</td></tr>
+        <tr><td>EUR (Euro)</td><td>4.05</td><td>4.12</td></tr>
+        <tr><td>GBP (Libra)</td><td>4.65</td><td>4.73</td></tr>
+      </tbody></table>
+      <p style='font-size:0.82rem;color:#888;margin-top:0.6rem'>*Valores referenciales con fines academicos.</p>
+    </div>
+  </div>
+
+  <div id='modal-empeno' class='modal'>
+    <div class='modal-box'>
+      <button class='btn-cerrar-modal' onclick="cerrarModal('modal-empeno')">&#x2715;</button>
+      <h3>Requisitos de Empeno</h3>
+      <ul style='padding-left:1.2rem;line-height:2'>
+        <li>DNI vigente del titular</li>
+        <li>Objeto a empenar en buen estado</li>
+        <li>Certificado de autenticidad (joyas/electronica)</li>
+        <li>Llenar formulario de tasacion</li>
+        <li>Firmar contrato de empeno</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer class='footer'>
+    <div class='container'>
+      <div class='social-links'>
+        <a href='#' aria-label='Facebook'>Facebook</a>
+        <a href='#' aria-label='Instagram'>Instagram</a>
+        <a href='#' aria-label='WhatsApp'>WhatsApp</a>
+        <a href='#' aria-label='LinkedIn'>LinkedIn</a>
+      </div>
+      <p>&copy; <span class="anio-footer">2026</span> FinanServicios Arequipa - Proyecto academico para Taller de Programacion Web.</p>
+    </div>
+  </footer>
+  <div class="fab-container">
+    <button class="fab fab-calc" onclick="abrirCalculadora()" title="Calculadora">&#x1F4B0;</button>
+    <button class="fab fab-chat" onclick="abrirModal('modal-contacto')" title="Contacto">&#x1F4AC;</button>
+    <button class="fab fab-top" id="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Ir arriba">&#x2191;</button>
+  </div>
+  <div id="modal-contacto" class="modal">
+    <div class="modal-box">
+      <button class="btn-cerrar-modal" onclick="cerrarModal('modal-contacto')">&#x2715;</button>
+      <h3>Contacto Rapido</h3>
+      <form class="form-grid" style="margin-top:0.8rem" onsubmit="event.preventDefault(); alert('Mensaje enviado.'); cerrarModal('modal-contacto');">
+        <div><label for="mc-nombre">Nombre</label><input id="mc-nombre" type="text" required></div>
+        <div><label for="mc-email">Correo</label><input id="mc-email" type="email" required></div>
+        <div class="full"><label for="mc-msg">Mensaje</label><textarea id="mc-msg" style="min-height:80px;" required></textarea></div>
+        <div class="full"><button type="submit">Enviar</button></div>
+      </form>
+    </div>
+  </div>
+  <script src="js/app.js"></script>
+  <script>
+    // FOREACH sobre arreglo 1D – generar catálogo
+    document.addEventListener('DOMContentLoaded', function() {
+      var contenedor = document.getElementById('catalogo-servicios');
+      servicios1D.forEach(function(servicio, idx) {
+        var card = document.createElement('article');
+        card.className = 'card';
+        card.innerHTML = '<h4 style="color:var(--color-primario)">' + (idx+1) + '. ' + servicio + '</h4>' +
+          '<p>Servicio financiero disponible en FinanServicios Arequipa.</p>';
+        contenedor.appendChild(card);
+      });
+    });
+
+    // SWITCH-CASE en página
+    function consultarServicio() {
+      var tipo = document.getElementById('sel-serv').value;
+      var desc = descripcionServicio(tipo);
+      var div  = document.getElementById('desc-servicio');
+      div.style.display = 'block';
+      div.innerHTML = '<strong>Descripcion:</strong> ' + desc;
+    }
+
+    window.addEventListener('scroll', function() {
+      var fab = document.getElementById('fab-top');
+      if (fab) fab.classList.toggle('visible', window.scrollY > 300);
+    });
+  </script>
+</body>
+</html>

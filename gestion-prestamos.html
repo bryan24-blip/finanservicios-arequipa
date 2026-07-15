@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='description' content='Gestión de Préstamos - FinanServicios Arequipa'>
+  <title>Gestión de Préstamos | FinanServicios Arequipa</title>
+  <link rel='stylesheet' href='css/estilos.css'>
+</head>
+<body>
+  <header class='header'>
+    <div class='container topbar'>
+      <div class='logo-wrap'>
+        <img src='icons/icono.jpg' alt='Logo'>
+        <div class='brand'><h1>FinanServicios Arequipa</h1><p>Portal academico de servicios financieros</p></div>
+      </div>
+      <p>Atencion de lunes a sabado | Sede principal: Arequipa</p>
+    </div>
+    <nav class='nav'>
+      <div class='container'>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+        <ul id="main-nav-list">
+          <li><a href='index.html'>Inicio</a></li>
+          <li><a href='bancos.html'>Bancos</a></li>
+          <li><a href='cuentas.html'>Cuentas</a></li>
+          <li><a href='prestamos.html'>Prestamos</a></li>
+          <li><a href='casa-cambio.html'>Casa de Cambio</a></li>
+          <li><a href='casa-empenos.html'>Casa de Empenos</a></li>
+          <li><a href='clientes.html'>Clientes</a></li>
+          <li><a href='reclamos.html'>Reclamos</a></li>
+          <li><a href='contacto.html'>Contacto</a></li>
+          <li><a href='blog.html'>Blog</a></li>
+          <li><a href='calculadora.html'>Calculadora</a></li>
+          <li><a href='navegador.html'>Navegador</a></li>
+          <li><a href='servicios-js.html'>Servicios JS</a></li>
+          <li><a href='nosotros.html'>Nosotros</a></li>
+          <li><a href='gestion-clientes.html'>Gest. Clientes</a></li>
+          <li><a href='gestion-servicios.html'>Gest. Servicios</a></li>
+          <li><a href='gestion-prestamos.html'>Gest. Prestamos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <div class='marquee-box'>
+    <marquee behavior='scroll' direction='left'>FinanServicios Arequipa | Gestion de Prestamos | CRUD con clase Prestamo: calcularCuota, totalPagar, totalIntereses</marquee>
+  </div>
+
+  <main class='container fade-in'>
+    <section class='panel'>
+      <h2>Gestion de Prestamos</h2>
+      <p class='muted'>Modulo CRUD con clase Prestamo. Calcula cuota, total a pagar e intereses automaticamente con metodos de clase JavaScript.</p>
+    </section>
+
+    <!-- RESUMEN ESTADÍSTICO (arreglo 2D) -->
+    <section class='panel mt-1'>
+      <h3>Resumen Estadistico (Arreglo Bidimensional)</h3>
+      <div id='resumen-2d' class='card-flex'></div>
+    </section>
+
+    <!-- FORM INSERTAR/EDITAR -->
+    <section class='calc-box mt-1'>
+      <h3 id='pr-titulo'>Registrar Nuevo Prestamo</h3>
+      <div class='form-grid'>
+        <div><label for='pr-cliente'>Nombre del Cliente</label><input id='pr-cliente' type='text' placeholder='Ej: Ana Garcia Torres'></div>
+        <div><label for='pr-monto'>Monto (S/)</label><input id='pr-monto' type='number' min='100' step='100' value='5000'></div>
+        <div><label for='pr-tasa'>Tasa Mensual (%)</label><input id='pr-tasa' type='number' min='0' step='0.1' value='1.5'></div>
+        <div><label for='pr-plazo'>Plazo (meses)</label><input id='pr-plazo' type='number' min='1' max='360' value='24'></div>
+        <div>
+          <label for='pr-estado'>Estado</label>
+          <select id='pr-estado'>
+            <option value='Activo'>Activo</option>
+            <option value='Pagado'>Pagado</option>
+            <option value='Mora'>Mora</option>
+          </select>
+        </div>
+        <input type='hidden' id='pr-edit-id' value=''>
+        <div class='full cta-row'>
+          <button type='button' class='btn-cta' onclick='accionPrestamo()' id='pr-btn'>Registrar Prestamo</button>
+          <button type='button' class='btn-cta-sec' onclick='previewCuota()'>Vista Previa Cuota</button>
+          <button type='button' class='btn-cta-sec' onclick='limpiarFormPrest()'>Limpiar</button>
+        </div>
+        <div class='full'>
+          <div id='pr-preview' style='display:none;background:#e8f4fb;border-radius:10px;padding:0.8rem;margin-top:0.5rem'></div>
+          <div id='pr-msg' style='display:none;border-radius:10px;padding:0.7rem 1rem;font-weight:600;margin-top:0.5rem'></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSCAR Y ORDENAR -->
+    <section class='panel mt-1'>
+      <h3>Buscar y Ordenar Prestamos</h3>
+      <div class='form-grid'>
+        <div><label for='pr-buscar'>Buscar (cliente o estado)</label><input id='pr-buscar' type='text' placeholder='Ej: Ana o Activo...' oninput='buscarYMostrarPrest()'></div>
+        <div>
+          <label for='pr-orden'>Ordenar por</label>
+          <select id='pr-orden' onchange='buscarYMostrarPrest()'>
+            <option value='id'>ID</option>
+            <option value='cliente'>Cliente</option>
+            <option value='monto'>Monto</option>
+            <option value='cuota'>Cuota</option>
+            <option value='estado'>Estado</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA -->
+    <section class='panel mt-1'>
+      <h3>Lista de Prestamos <span id='pr-total' style='font-size:0.9rem;color:var(--color-secundario);font-weight:400'></span></h3>
+      <div class='table-wrap mt-1' id='tabla-prestamos'></div>
+    </section>
+  </main>
+
+  <footer class='footer'>
+    <div class='container'>
+      <div class='social-links'><a href='#'>Facebook</a><a href='#'>Instagram</a><a href='#'>WhatsApp</a><a href='#'>LinkedIn</a></div>
+      <p>&copy; <span class="anio-footer">2026</span> FinanServicios Arequipa</p>
+    </div>
+  </footer>
+  <div class="fab-container">
+    <button class="fab fab-calc" onclick="abrirCalculadora()" title="Calculadora">&#x1F4B0;</button>
+    <button class="fab fab-chat" onclick="abrirModal('modal-contacto')" title="Contacto">&#x1F4AC;</button>
+    <button class="fab fab-top" id="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})">&#x2191;</button>
+  </div>
+  <div id="modal-contacto" class="modal">
+    <div class="modal-box">
+      <button class="btn-cerrar-modal" onclick="cerrarModal('modal-contacto')">&#x2715;</button>
+      <h3>Contacto Rapido</h3>
+      <form class="form-grid" onsubmit="event.preventDefault();alert('Enviado.');cerrarModal('modal-contacto');">
+        <div><label>Nombre</label><input type="text" required></div>
+        <div><label>Correo</label><input type="email" required></div>
+        <div class="full"><label>Mensaje</label><textarea style="min-height:80px" required></textarea></div>
+        <div class="full"><button type="submit">Enviar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/clases.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Colores por estado
+    function badgeEstado(estado) {
+      var col = { Activo: '#d4edda;color:#155724', Pagado: '#d5e8f0;color:#0b3a53', Mora: '#f8d7da;color:#721c24' };
+      var c = col[estado] || 'ccc;color:#333';
+      return '<span style="background:' + c + ';border-radius:6px;padding:2px 8px;font-size:0.82rem">' + estado + '</span>';
+    }
+
+    // Resumen 2D
+    function renderResumen2D() {
+      var div = document.getElementById('resumen-2d');
+      // Calcular totales reales desde repoPrestamos
+      var categorias = { Activo: 0, Pagado: 0, Mora: 0 };
+      var montos     = { Activo: 0, Pagado: 0, Mora: 0 };
+      repoPrestamos.forEach(function(p) {
+        categorias[p.estado] = (categorias[p.estado] || 0) + 1;
+        montos[p.estado]     = (montos[p.estado] || 0) + p.monto;
+      });
+      var colores = { Activo: 'var(--color-primario)', Pagado: 'var(--color-secundario)', Mora: '#c0392b' };
+      div.innerHTML = Object.keys(categorias).map(function(est) {
+        return '<div class="card" style="text-align:center">' +
+          '<div style="width:50px;height:50px;border-radius:50%;background:' + colores[est] + ';color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin:0 auto 0.5rem">' +
+          (est === 'Activo' ? '&#x2705;' : est === 'Pagado' ? '&#x1F4B3;' : '&#x26A0;') +
+          '</div><h4>' + est + '</h4>' +
+          '<p style="font-size:1.4rem;font-weight:700;color:' + colores[est] + '">' + categorias[est] + '</p>' +
+          '<p style="font-size:0.88rem;color:#48606f">S/ ' + montos[est].toLocaleString() + '</p></div>';
+      }).join('');
+    }
+
+    function msgPrest(texto, ok) {
+      var d = document.getElementById('pr-msg');
+      d.style.display = 'block';
+      d.style.background = ok ? '#d4edda' : '#f8d7da';
+      d.style.color = ok ? '#155724' : '#721c24';
+      d.textContent = texto;
+      setTimeout(function(){ d.style.display = 'none'; }, 4000);
+    }
+
+    function renderTablaPrest(lista) {
+      document.getElementById('pr-total').textContent = '(' + lista.length + ' registros)';
+      if (lista.length === 0) {
+        document.getElementById('tabla-prestamos').innerHTML = '<p style="color:#888;text-align:center;padding:1rem">Sin resultados.</p>';
+        return;
+      }
+      var html = '<table><thead><tr>' +
+        '<th>ID</th><th>Cliente</th><th>Monto</th><th>Tasa/mes</th><th>Plazo</th>' +
+        '<th>Cuota</th><th>Total Pagar</th><th>Intereses</th><th>Estado</th><th>Fecha</th><th>Acciones</th>' +
+        '</tr></thead><tbody>';
+      lista.forEach(function(p) {
+        html += '<tr>' +
+          '<td>' + p.id + '</td>' +
+          '<td>' + p.cliente + '</td>' +
+          '<td>S/ ' + p.monto.toLocaleString() + '</td>' +
+          '<td>' + p.tasaMensual + '%</td>' +
+          '<td>' + p.plazo + ' m</td>' +
+          '<td><strong style="color:var(--color-secundario)">S/ ' + p.calcularCuota() + '</strong></td>' +
+          '<td>S/ ' + p.totalPagar() + '</td>' +
+          '<td>S/ ' + p.totalIntereses() + '</td>' +
+          '<td>' + badgeEstado(p.estado) + '</td>' +
+          '<td>' + p.fechaReg + '</td>' +
+          '<td style="white-space:nowrap">' +
+          '<button onclick="cargarEditarPrest(' + p.id + ')" style="width:auto;padding:4px 10px;font-size:0.82rem;margin-right:4px;background:var(--color-secundario)">Editar</button>' +
+          '<button onclick="elimPrest(' + p.id + ')" style="width:auto;padding:4px 10px;font-size:0.82rem;background:#c0392b">Eliminar</button>' +
+          '</td></tr>';
+      });
+      html += '</tbody></table>';
+      document.getElementById('tabla-prestamos').innerHTML = html;
+      renderResumen2D();
+    }
+
+    function buscarYMostrarPrest() {
+      var termino = document.getElementById('pr-buscar').value;
+      var orden   = document.getElementById('pr-orden').value;
+      var res     = ordenarPrestamos(orden).filter(function(p) {
+        if (!termino) return true;
+        var t = termino.toLowerCase();
+        return p.cliente.toLowerCase().includes(t) || p.estado.toLowerCase().includes(t);
+      });
+      renderTablaPrest(res);
+    }
+
+    // Vista previa de cuota ANTES de guardar
+    function previewCuota() {
+      var monto = parseFloat(document.getElementById('pr-monto').value);
+      var tasa  = parseFloat(document.getElementById('pr-tasa').value);
+      var plazo = parseInt(document.getElementById('pr-plazo').value);
+      if (!monto || !plazo) { alert('Ingrese monto y plazo para la vista previa.'); return; }
+      var temp = new Prestamo(0, 'Preview', monto, tasa, plazo, 'Activo');
+      var div  = document.getElementById('pr-preview');
+      div.style.display = 'block';
+      div.innerHTML =
+        '<strong>Vista Previa del Calculo:</strong><br>' +
+        'Monto: S/ ' + monto.toFixed(2) +
+        ' | Tasa: ' + tasa + '% mensual' +
+        ' | Plazo: ' + plazo + ' meses<br>' +
+        '<span style="font-size:1.1rem;font-weight:700;color:var(--color-secundario)">Cuota: S/ ' + temp.calcularCuota() + '</span>' +
+        ' | Total: S/ ' + temp.totalPagar() +
+        ' | Intereses: S/ ' + temp.totalIntereses();
+    }
+
+    function accionPrestamo() {
+      var editId  = document.getElementById('pr-edit-id').value;
+      var cliente = document.getElementById('pr-cliente').value.trim();
+      var monto   = document.getElementById('pr-monto').value;
+      var tasa    = document.getElementById('pr-tasa').value;
+      var plazo   = document.getElementById('pr-plazo').value;
+      var estado  = document.getElementById('pr-estado').value;
+      var res;
+      if (editId) {
+        res = editarPrestamo(editId, { cliente, estado });
+      } else {
+        res = insertarPrestamo(cliente, monto, tasa, plazo, estado);
+      }
+      msgPrest(res.msg, res.ok);
+      if (res.ok) { limpiarFormPrest(); buscarYMostrarPrest(); }
+    }
+
+    function cargarEditarPrest(id) {
+      var p = repoPrestamos.find(function(x){ return x.id === id; });
+      if (!p) return;
+      document.getElementById('pr-cliente').value  = p.cliente;
+      document.getElementById('pr-monto').value    = p.monto;
+      document.getElementById('pr-tasa').value     = p.tasaMensual;
+      document.getElementById('pr-plazo').value    = p.plazo;
+      document.getElementById('pr-estado').value   = p.estado;
+      document.getElementById('pr-edit-id').value  = p.id;
+      document.getElementById('pr-titulo').textContent = 'Editando Prestamo ID ' + p.id;
+      document.getElementById('pr-btn').textContent    = 'Guardar Cambios';
+      document.getElementById('pr-btn').style.background = 'var(--color-secundario)';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function elimPrest(id) {
+      var p = repoPrestamos.find(function(x){ return x.id === id; });
+      if (!p) return;
+      if (confirm('¿Eliminar prestamo ID ' + id + ' de "' + p.cliente + '"?')) {
+        var res = eliminarPrestamo(id);
+        msgPrest(res.msg, res.ok);
+        buscarYMostrarPrest();
+      }
+    }
+
+    function limpiarFormPrest() {
+      document.getElementById('pr-cliente').value = '';
+      document.getElementById('pr-monto').value   = '5000';
+      document.getElementById('pr-tasa').value    = '1.5';
+      document.getElementById('pr-plazo').value   = '24';
+      document.getElementById('pr-edit-id').value = '';
+      document.getElementById('pr-preview').style.display = 'none';
+      document.getElementById('pr-titulo').textContent = 'Registrar Nuevo Prestamo';
+      document.getElementById('pr-btn').textContent    = 'Registrar Prestamo';
+      document.getElementById('pr-btn').style.background = '';
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      buscarYMostrarPrest();
+    });
+    window.addEventListener('scroll', function() {
+      var fab = document.getElementById('fab-top');
+      if (fab) fab.classList.toggle('visible', window.scrollY > 300);
+    });
+  </script>
+</body>
+</html>

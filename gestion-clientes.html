@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+  <meta charset='UTF-8'>
+  <meta name='viewport' content='width=device-width, initial-scale=1.0'>
+  <meta name='description' content='Gestión de Clientes - FinanServicios Arequipa'>
+  <meta name='author' content='FinanServicios Arequipa'>
+  <title>Gestión de Clientes | FinanServicios Arequipa</title>
+  <link rel='stylesheet' href='css/estilos.css'>
+</head>
+<body>
+  <header class='header'>
+    <div class='container topbar'>
+      <div class='logo-wrap'>
+        <img src='icons/icono.jpg' alt='Logo FinanServicios Arequipa'>
+        <div class='brand'><h1>FinanServicios Arequipa</h1><p>Portal academico de servicios financieros</p></div>
+      </div>
+      <p>Atencion de lunes a sabado | Sede principal: Arequipa</p>
+    </div>
+    <nav class='nav'>
+      <div class='container'>
+        <button id="menu-toggle" class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">&#9776;</button>
+        <ul id="main-nav-list">
+          <li><a href='index.html'>Inicio</a></li>
+          <li><a href='bancos.html'>Bancos</a></li>
+          <li><a href='cuentas.html'>Cuentas</a></li>
+          <li><a href='prestamos.html'>Prestamos</a></li>
+          <li><a href='casa-cambio.html'>Casa de Cambio</a></li>
+          <li><a href='casa-empenos.html'>Casa de Empenos</a></li>
+          <li><a href='clientes.html'>Clientes</a></li>
+          <li><a href='reclamos.html'>Reclamos</a></li>
+          <li><a href='contacto.html'>Contacto</a></li>
+          <li><a href='blog.html'>Blog</a></li>
+          <li><a href='calculadora.html'>Calculadora</a></li>
+          <li><a href='navegador.html'>Navegador</a></li>
+          <li><a href='servicios-js.html'>Servicios JS</a></li>
+          <li><a href='nosotros.html'>Nosotros</a></li>
+          <li><a href='gestion-clientes.html'>Gest. Clientes</a></li>
+          <li><a href='gestion-servicios.html'>Gest. Servicios</a></li>
+          <li><a href='gestion-prestamos.html'>Gest. Prestamos</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+  <div class='marquee-box'>
+    <marquee behavior='scroll' direction='left'>FinanServicios Arequipa | Gestion de Clientes | CRUD: Insertar, Buscar, Editar, Eliminar, Ordenar</marquee>
+  </div>
+
+  <main class='container fade-in'>
+    <section class='panel'>
+      <h2>Gestion de Clientes</h2>
+      <p class='muted'>Modulo CRUD: Insertar, Buscar, Editar, Eliminar, Mostrar y Ordenar clientes. Usa clases JavaScript (TF04 - punto q y r).</p>
+    </section>
+
+    <!-- FORMULARIO INSERTAR / EDITAR -->
+    <section class='calc-box mt-1'>
+      <h3 id='form-titulo'>Registrar Nuevo Cliente</h3>
+      <div class='form-grid'>
+        <div><label for='cl-nombres'>Nombres</label><input id='cl-nombres' type='text' placeholder='Ej: Ana Maria'></div>
+        <div><label for='cl-apellidos'>Apellidos</label><input id='cl-apellidos' type='text' placeholder='Ej: Garcia Torres'></div>
+        <div><label for='cl-dni'>DNI (8 digitos)</label><input id='cl-dni' type='text' maxlength='8' placeholder='Ej: 45123456'></div>
+        <div><label for='cl-correo'>Correo Electronico</label><input id='cl-correo' type='email' placeholder='correo@email.com'></div>
+        <div><label for='cl-telefono'>Telefono</label><input id='cl-telefono' type='text' placeholder='Ej: 987654321'></div>
+        <div>
+          <label for='cl-servicio'>Servicio de Interes</label>
+          <select id='cl-servicio'>
+            <option value='Cuentas de Ahorro'>Cuentas de Ahorro</option>
+            <option value='Prestamos'>Prestamos</option>
+            <option value='Casa de Cambio'>Casa de Cambio</option>
+            <option value='Casa de Empenos'>Casa de Empenos</option>
+            <option value='Banca Digital'>Banca Digital</option>
+          </select>
+        </div>
+        <input type='hidden' id='cl-edit-id' value=''>
+        <div class='full cta-row'>
+          <button type='button' class='btn-cta' onclick='accionCliente()' id='btn-accion'>Registrar Cliente</button>
+          <button type='button' class='btn-cta-sec' onclick='limpiarFormCliente()'>Limpiar</button>
+        </div>
+        <div class='full'>
+          <div id='cl-mensaje' style='display:none;border-radius:10px;padding:0.7rem 1rem;margin-top:0.5rem;font-weight:600'></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BUSCAR Y ORDENAR -->
+    <section class='panel mt-1'>
+      <h3>Buscar y Ordenar Clientes</h3>
+      <div class='form-grid'>
+        <div><label for='cl-buscar'>Buscar (nombre, apellido o DNI)</label><input id='cl-buscar' type='text' placeholder='Escribe para buscar...' oninput='buscarYMostrar()'></div>
+        <div>
+          <label for='cl-orden'>Ordenar por</label>
+          <select id='cl-orden' onchange='buscarYMostrar()'>
+            <option value='id'>ID</option>
+            <option value='nombre'>Nombres</option>
+            <option value='apellido'>Apellidos</option>
+            <option value='servicio'>Servicio</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- TABLA DE CLIENTES -->
+    <section class='panel mt-1'>
+      <h3>Lista de Clientes <span id='cl-total' style='font-size:0.9rem;color:var(--color-secundario);font-weight:400'></span></h3>
+      <div class='table-wrap mt-1' id='tabla-clientes'></div>
+    </section>
+  </main>
+
+  <footer class='footer'>
+    <div class='container'>
+      <div class='social-links'>
+        <a href='#'>Facebook</a><a href='#'>Instagram</a><a href='#'>WhatsApp</a><a href='#'>LinkedIn</a>
+      </div>
+      <p>&copy; <span class="anio-footer">2026</span> FinanServicios Arequipa - Proyecto academico Taller de Programacion Web.</p>
+    </div>
+  </footer>
+  <div class="fab-container">
+    <button class="fab fab-calc" onclick="abrirCalculadora()" title="Calculadora">&#x1F4B0;</button>
+    <button class="fab fab-chat" onclick="abrirModal('modal-contacto')" title="Contacto">&#x1F4AC;</button>
+    <button class="fab fab-top" id="fab-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Arriba">&#x2191;</button>
+  </div>
+  <div id="modal-contacto" class="modal">
+    <div class="modal-box">
+      <button class="btn-cerrar-modal" onclick="cerrarModal('modal-contacto')">&#x2715;</button>
+      <h3>Contacto Rapido</h3>
+      <form class="form-grid" onsubmit="event.preventDefault(); alert('Enviado.'); cerrarModal('modal-contacto');">
+        <div><label>Nombre</label><input type="text" required></div>
+        <div><label>Correo</label><input type="email" required></div>
+        <div class="full"><label>Mensaje</label><textarea style="min-height:80px" required></textarea></div>
+        <div class="full"><button type="submit">Enviar</button></div>
+      </form>
+    </div>
+  </div>
+
+  <script src="js/clases.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // ── Mostrar mensaje de resultado ─────────────────────────
+    function mostrarMsg(texto, ok) {
+      var div = document.getElementById('cl-mensaje');
+      div.style.display = 'block';
+      div.style.background = ok ? '#d4edda' : '#f8d7da';
+      div.style.color      = ok ? '#155724' : '#721c24';
+      div.textContent = texto;
+      setTimeout(function(){ div.style.display = 'none'; }, 4000);
+    }
+
+    // ── Renderizar tabla ─────────────────────────────────────
+    function renderTablaClientes(lista) {
+      var total = document.getElementById('cl-total');
+      total.textContent = '(' + lista.length + ' registros)';
+
+      if (lista.length === 0) {
+        document.getElementById('tabla-clientes').innerHTML =
+          '<p style="color:#888;text-align:center;padding:1rem">No se encontraron clientes.</p>';
+        return;
+      }
+      var html = '<table><thead><tr>' +
+        '<th>ID</th><th>Nombres</th><th>Apellidos</th><th>DNI</th>' +
+        '<th>Correo</th><th>Telefono</th><th>Servicio</th><th>Fecha</th><th>Acciones</th>' +
+        '</tr></thead><tbody>';
+
+      lista.forEach(function(c) {
+        html += '<tr>' +
+          '<td>' + c.id + '</td>' +
+          '<td>' + c.nombres + '</td>' +
+          '<td>' + c.apellidos + '</td>' +
+          '<td>' + c.dni + '</td>' +
+          '<td>' + c.correo + '</td>' +
+          '<td>' + c.telefono + '</td>' +
+          '<td><span style="background:#d5e8f0;border-radius:6px;padding:2px 8px;font-size:0.85rem">' + c.servicio + '</span></td>' +
+          '<td>' + c.fechaReg + '</td>' +
+          '<td style="white-space:nowrap">' +
+            '<button onclick="cargarEditar(' + c.id + ')" style="width:auto;padding:4px 10px;font-size:0.82rem;margin-right:4px;background:var(--color-secundario)">Editar</button>' +
+            '<button onclick="confirmarEliminar(' + c.id + ')" style="width:auto;padding:4px 10px;font-size:0.82rem;background:#c0392b">Eliminar</button>' +
+          '</td></tr>';
+      });
+      html += '</tbody></table>';
+      document.getElementById('tabla-clientes').innerHTML = html;
+    }
+
+    // ── Buscar + ordenar + renderizar ────────────────────────
+    function buscarYMostrar() {
+      var termino = document.getElementById('cl-buscar').value;
+      var orden   = document.getElementById('cl-orden').value;
+      var resultado = buscarCliente(termino);
+      // Ordenar el resultado
+      switch(orden) {
+        case 'nombre':   resultado.sort(function(a,b){ return a.nombres.localeCompare(b.nombres); }); break;
+        case 'apellido': resultado.sort(function(a,b){ return a.apellidos.localeCompare(b.apellidos); }); break;
+        case 'servicio': resultado.sort(function(a,b){ return a.servicio.localeCompare(b.servicio); }); break;
+        default:         resultado.sort(function(a,b){ return a.id - b.id; });
+      }
+      renderTablaClientes(resultado);
+    }
+
+    // ── Insertar o editar según estado del formulario ────────
+    function accionCliente() {
+      var editId = document.getElementById('cl-edit-id').value;
+      var nombres   = document.getElementById('cl-nombres').value.trim();
+      var apellidos = document.getElementById('cl-apellidos').value.trim();
+      var dni       = document.getElementById('cl-dni').value.trim();
+      var correo    = document.getElementById('cl-correo').value.trim();
+      var telefono  = document.getElementById('cl-telefono').value.trim();
+      var servicio  = document.getElementById('cl-servicio').value;
+
+      var res;
+      if (editId) {
+        // EDITAR
+        res = editarCliente(editId, { nombres, apellidos, correo, telefono, servicio });
+      } else {
+        // INSERTAR
+        res = insertarCliente(nombres, apellidos, dni, correo, telefono, servicio);
+      }
+      mostrarMsg(res.msg, res.ok);
+      if (res.ok) { limpiarFormCliente(); buscarYMostrar(); }
+    }
+
+    // ── Cargar datos al formulario para editar ───────────────
+    function cargarEditar(id) {
+      var c = repoClientes.find(function(x){ return x.id === id; });
+      if (!c) return;
+      document.getElementById('cl-nombres').value   = c.nombres;
+      document.getElementById('cl-apellidos').value = c.apellidos;
+      document.getElementById('cl-dni').value       = c.dni;
+      document.getElementById('cl-correo').value    = c.correo;
+      document.getElementById('cl-telefono').value  = c.telefono;
+      document.getElementById('cl-servicio').value  = c.servicio;
+      document.getElementById('cl-edit-id').value   = c.id;
+      document.getElementById('form-titulo').textContent  = 'Editando Cliente ID ' + c.id;
+      document.getElementById('btn-accion').textContent   = 'Guardar Cambios';
+      document.getElementById('btn-accion').style.background = 'var(--color-secundario)';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ── Confirmar y eliminar ─────────────────────────────────
+    function confirmarEliminar(id) {
+      var c = repoClientes.find(function(x){ return x.id === id; });
+      if (!c) return;
+      var ok = confirm('¿Eliminar al cliente "' + c.nombreCompleto() + '"?\nEsta accion no se puede deshacer.');
+      if (ok) {
+        var res = eliminarCliente(id);
+        mostrarMsg(res.msg, res.ok);
+        buscarYMostrar();
+      }
+    }
+
+    // ── Limpiar formulario ───────────────────────────────────
+    function limpiarFormCliente() {
+      ['cl-nombres','cl-apellidos','cl-dni','cl-correo','cl-telefono'].forEach(function(id){
+        document.getElementById(id).value = '';
+      });
+      document.getElementById('cl-edit-id').value = '';
+      document.getElementById('form-titulo').textContent = 'Registrar Nuevo Cliente';
+      document.getElementById('btn-accion').textContent  = 'Registrar Cliente';
+      document.getElementById('btn-accion').style.background = '';
+    }
+
+    // ── Inicializar ──────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', function() {
+      buscarYMostrar();
+    });
+
+    window.addEventListener('scroll', function() {
+      var fab = document.getElementById('fab-top');
+      if (fab) fab.classList.toggle('visible', window.scrollY > 300);
+    });
+  </script>
+</body>
+</html>
